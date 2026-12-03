@@ -1,10 +1,11 @@
 from itertools import combinations
 
+
 def get_tree_map(input_path="./input.txt"):
     tree_map = {}
     lines = open(input_path).readlines()
     for i, line in enumerate(lines):
-        tree_map[i] = set(j for j, c in enumerate(line) if c == "#")
+        tree_map[i] = {j for j, c in enumerate(line) if c == "#"}
 
     return tree_map, len(lines), len(lines[0].strip())
 

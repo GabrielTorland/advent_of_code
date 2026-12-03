@@ -1,5 +1,5 @@
-from itertools import combinations
 from collections import defaultdict
+
 
 class Line:
     def __init__(self, p1, p2):
@@ -62,23 +62,6 @@ class Square:
     def __ne__(self, other):
         return not self.__eq__(other)
 
-def draw_squares(squares, input_path="./input.txt", output_path="./output.txt"):
-    with open(input_path) as f:
-        base_grid = [list(line.rstrip("\n")) for line in f]
-
-    with open(output_path, "w") as out:
-        for idx, square in enumerate(squares, start=1):
-            grid = [row[:] for row in base_grid]
-
-            for r, c in square.points:
-                grid[r][c] = "O"
-
-            out.write(f"Square {idx}: {sorted(square.points)}\n")
-            for row in grid:
-                out.write("".join(row) + "\n")
-            out.write("\n")
-
-
 def get_tree_lines(input_path="./input.txt"):
     points = [] 
     for i, line in enumerate(open(input_path).readlines()):
@@ -105,11 +88,9 @@ def get_squares(tree_lines):
                 if square not in squares:
                     squares.add(square)
 
-    draw_squares(squares)
     print(len(squares))
 
 
 if __name__ == "__main__":
     tree_lines = get_tree_lines()
     get_squares(tree_lines)
-
